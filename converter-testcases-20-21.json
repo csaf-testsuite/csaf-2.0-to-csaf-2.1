@@ -1,6 +1,6 @@
 {
   "input_csaf_revision": "2.0-errata01",
-  "output_csaf_revision": "2.1-csd04",
+  "output_csaf_revision": "2.1-cs01",
   "converter_tests": [
     {
       "input": "testcase-1-20260311-1512-isduba-2026-001.json",
@@ -44,7 +44,7 @@
     {
       "input": "testcase-60-isduba-2026-001.json",
       "is_testing": [["Secondly •1", ["value type string with format date-time: If the value contains a 60 in the seconds place, the CSAF 2.0 to CSAF 2.1 Converter SHALL replace the seconds and their fractions with 59.999999. In addition, the converter issues a warning that leap seconds are now prohibited in CSAF and the value has been replaced.", 1]]],
-      "remark": "leap second replacement and warning. Test only uses three paths as samples to be tested from the 14 paths given in CSAF 2.1-csd04 6.1.37 that can have date-time values. The input only uses the historical leap second 2016-12-31T23:59:60Z and is therefore valid CSAF 2.0.",
+      "remark": "leap second replacement and warning. Test only uses three paths as samples to be tested from the 14 paths given in CSAF 2.1-cs01 6.1.37 that can have date-time values. The input only uses the historical leap second 2016-12-31T23:59:60Z and is therefore valid CSAF 2.0.",
       "asserts": [
         { "type": "warningmsg",
           "substring_matches": [
@@ -2334,8 +2334,9 @@
     },
     {
       "input": "testcase-42-isduba-2026-001.json",
-      "is_testing": [["Secondly •2 ◦4", ["If the CSAF 2.0 to CSAF 2.1 Converter is unable to create a valid product tree, it SHALL issue an error that an invalid product tree with an upper open ended product version range in one path was detected and could not be resolved.", 1]]],
-      "remark": "Reject an upper open ended range with multiple constraints whose opening constraint is followed by an exclusion. Neither repair step applies: this is not a single constraint and the upper open constraint is not last. The selector covers the required error, but excludes the following sentence requiring the invalid path and original and new values in the error. The assertions check the path and original value. No new value is produced because neither repair step applies, and it is not clear what to report as the new value in this situation.",
+      "is_testing": [["Secondly •2 ◦4", ["If the CSAF 2.0 to CSAF 2.1 Converter is unable to create a valid product tree, it SHALL issue an error that an invalid product tree with an upper open ended product version range in one path was detected and could not be resolved.", 1]],
+                     ["Secondly •2 ◦4", ["Such a error SHALL include the invalid path as well as the original", 1]]],
+      "remark": "Reject an upper open ended range with multiple constraints whose opening constraint is followed by an exclusion. Neither repair step applies: this is not a single constraint and the upper open constraint is not last. The selectors cover the required error, invalid path and original value, which the assertions check. The new-value requirement remains uncovered. No new value is produced because neither repair step applies, and it is not clear what to report as the new value in this situation.",
       "asserts": [
         {
           "type": "errormsg",
@@ -3025,8 +3026,9 @@
     },
     {
       "input": "testcase-61-isduba-2026-001.json",
-      "is_testing": [["Secondly •2 ◦4", ["If the CSAF 2.0 to CSAF 2.1 Converter is unable to create a valid product tree, it SHALL issue an error that an invalid product tree with an upper open ended product version range in one path was detected and could not be resolved.", 1]]],
-      "remark": "Reject an upper open ended range with more than one version constraint whose last constraint uses >. Ending the range with 2.0 would include the previously excluded version 2.0 and change the inclusion boundaries.",
+      "is_testing": [["Secondly •2 ◦4", ["If the CSAF 2.0 to CSAF 2.1 Converter is unable to create a valid product tree, it SHALL issue an error that an invalid product tree with an upper open ended product version range in one path was detected and could not be resolved.", 1]],
+                     ["Secondly •2 ◦4", ["Such a error SHALL include the invalid path as well as the original", 1]]],
+      "remark": "Reject an upper open ended range with more than one version constraint whose last constraint uses >. Ending the range with 2.0 would include the previously excluded version 2.0 and change the inclusion boundaries. The assertions check the invalid path and original value. The new-value requirement remains uncovered because no permitted new value is produced.",
       "asserts": [
         {
           "type": "errormsg",
@@ -3048,15 +3050,15 @@
     },
     {
       "input": "testcase-62-isduba-2026-001.json",
-      "is_testing": [["Secondly •2 ◦4 a."]],
-      "remark": "Convert a single strict lower-bound constraint into its boundary version as prescribed by the specification, even though this includes a previously excluded version.",
+      "is_testing": [["Secondly •2 ◦4", ["If the CSAF 2.0 to CSAF 2.1 Converter is unable to create a valid product tree, it SHALL issue an error that an invalid product tree with an upper open ended product version range in one path was detected and could not be resolved. Such a error SHALL include the invalid path as well as the original", 1]]],
+      "remark": "Reject a single strict lower-bound constraint. CS01 explicitly disallows converting >2.0 to the version 2.0 because this would change the inclusion boundary.",
       "asserts": [
         {
-          "type": "warningmsg",
+          "type": "errormsg",
           "substring_matches": [
             "upper open ended",
             "range",
-            "resolved",
+            "could not be resolved",
             "invalid product tree",
             "detected",
             "$.product_tree.branches[0].branches[0].branches[0]",
@@ -3064,22 +3066,8 @@
           ]
         },
         {
-          "type": "jsonpath",
-          "query": "$.product_tree.branches[0].branches[0].branches[0].category",
-          "expected_result": [
-            "product_version"
-          ]
-        },
-        {
-          "type": "jsonpath",
-          "query": "$.product_tree.branches[0].branches[0].branches[0].name",
-          "expected_result": [
-            "2.0"
-          ]
-        },
-        {
           "type": "success",
-          "value": true
+          "value": false
         }
       ]
     }
