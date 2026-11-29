@@ -3070,6 +3070,520 @@
           "value": false
         }
       ]
+    },
+    {
+      "input": "testcase-63-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 1."]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.vulnerabilities[0].dl_vuln_id",
+          "expected_result": [
+            "VULN-0001"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.vulnerabilities[1].dl_vuln_id",
+          "expected_result": []
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.vulnerabilities[2].dl_vuln_id",
+          "expected_result": [
+            "VULN-0002"
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-63-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 2.", 50],
+                     ["Secondly •19 ◦3 3.", ["The CSAF 2.0 to CSAF 2.1 Converter SHALL create for each party mentioned in the involvements a new entry in entities and assign a entity_id by prepending the mandatory prefix EID- to the conversion ID of that involvements item.", 1]],
+                     ["Secondly •19 ◦3 3.", ["The CSAF 2.0 to CSAF 2.1 Converter SHALL convert the value of party into the value of category.", 1], 20]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.entities[?(@.entity_id=='EID-testcase-63-isduba-2026-001VULN-00010001')].category",
+          "expected_result": [
+            "discoverer"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.entities[?(@.entity_id=='EID-testcase-63-isduba-2026-001VULN-00020001')].category",
+          "expected_result": [
+            "discoverer"
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-64-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 2."],
+                     ["Secondly •19 ◦3 3.", ["The CSAF 2.0 to CSAF 2.1 Converter SHALL create for each party mentioned in the involvements a new entry in entities and assign a entity_id by prepending the mandatory prefix EID- to the conversion ID of that involvements item.", 1]],
+                     ["Secondly •19 ◦3 3.", ["The CSAF 2.0 to CSAF 2.1 Converter SHALL convert the value of party into the value of category.", 1]]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.vulnerabilities[0].dl_vuln_id",
+          "expected_result": [
+            "VULN-0001"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.entities[?(@.entity_id=='EID-isduba_testcase_64_2026_001VULN-00010001')].category",
+          "expected_result": [
+            "discoverer"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.entities[?(@.entity_id=='EID-isduba_testcase_64_2026_001VULN-00010002')].category",
+          "expected_result": [
+            "coordinator"
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-63-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 4."]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.entities[?(@.entity_id=='EID-Publisher')].name",
+          "expected_result": [
+            "ISDuBA Dev team"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.entities[?(@.entity_id=='EID-Publisher')].category",
+          "expected_result": [
+            "vendor"
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-64-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪1"],
+                     ["Secondly •19 ◦3 6. ▪2"]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010001')].dl_vuln_ids",
+          "expected_result": [
+            [
+              "VULN-0001"
+            ]
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010002')].dl_vuln_ids",
+          "expected_result": [
+            [
+              "VULN-0001"
+            ]
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-63-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪1"]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-63-isduba-2026-001VULN-00010001')].dl_vuln_ids",
+          "expected_result": [
+            [
+              "VULN-0001"
+            ]
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-63-isduba-2026-001VULN-00020001')].dl_vuln_ids",
+          "expected_result": [
+            [
+              "VULN-0002"
+            ]
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-64-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪3"]],
+      "remark": "The summary is moved into the action, so the CSAF 2.0 location must no longer contain it.",
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010001')].summary",
+          "expected_result": [
+            "The discoverer attempted to notify the publisher about this vulnerability."
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010002')].summary",
+          "expected_result": [
+            "The coordinator attempted to notify the publisher about this vulnerability."
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.vulnerabilities[*].involvements[*].summary",
+          "expected_result": []
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-64-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪4", ["If the date was given, the CSAF 2.0 to CSAF 2.1 Converter SHALL convert its value as value into the date element.", 1]]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010001')].date",
+          "expected_result": [
+            "2026-02-12T14:42:00.000Z"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010002')].date",
+          "expected_result": [
+            "2026-02-11T10:00:00.000Z"
+          ]
+        },
+        {
+          "type": "no_warningmsg",
+          "substring_matches": [
+            "involvement without date"
+          ],
+          "case_insensitive": true
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-66-isduba-2026-001.json",
+      "requirement_level": "SHOULD",
+      "is_testing": [["Secondly •19 ◦3 6. ▪4", ["If the date is missing, the CSAF 2.0 to CSAF 2.1 Converter SHOULD stop the subprocess and discard the action unless the user instructed the tool to add the element with an empty value. In the first case, the CSAF 2.0 to CSAF 2.1 Converter SHALL issue a warning that an involvement without date was detected and removed.", 1]]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-66-isduba-2026-001VULN-00010001')].action_id",
+          "expected_result": [
+            "ACN-testcase-66-isduba-2026-001VULN-00010001"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-66-isduba-2026-001VULN-00010002')]",
+          "expected_result": []
+        },
+        {
+          "type": "warningmsg",
+          "substring_matches": [
+            "involvement without date",
+            "removed"
+          ],
+          "case_insensitive": true
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-65-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪5", 83]],
+      "remark": "Covers the rows completed, in_progress, not_contacted, open and contact_attempted of table 7. Each summary matches the default category, so no context-based deviation is expected. The row disputed is not covered. A dispute requires referenced_action_ids which requires context.",
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010001')].category",
+          "expected_result": [
+            "coordination"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010001')].status",
+          "expected_result": [
+            "completed"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010002')].category",
+          "expected_result": [
+            "coordination"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010002')].status",
+          "expected_result": [
+            "in_progress"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010003')].category",
+          "expected_result": [
+            "notification"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010003')].status",
+          "expected_result": [
+            "deferred"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010004')].category",
+          "expected_result": [
+            "coordination"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010004')].status",
+          "expected_result": [
+            "outstanding"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010005')].category",
+          "expected_result": [
+            "notification"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-65-isduba-2026-001VULN-00010005')].status",
+          "expected_result": [
+            "attempted"
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-64-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪7", ["As default, the entity that corresponds to the party is referenced in the acting_entity_refs.", 1]],
+                     ["Secondly •19 ◦3 6. ▪8 1.", 50]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010001')].acting_entity_refs[*]",
+          "expected_result": [
+            "EID-isduba_testcase_64_2026_001VULN-00010001"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010002')].acting_entity_refs[*]",
+          "expected_result": [
+            "EID-isduba_testcase_64_2026_001VULN-00010002"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010001')].receiving_entity_refs[*]",
+          "expected_result": [
+            "EID-Publisher"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-isduba_testcase_64_2026_001VULN-00010002')].receiving_entity_refs[*]",
+          "expected_result": [
+            "EID-Publisher"
+          ]
+        },
+        {
+          "type": "no_warningmsg",
+          "substring_matches": [
+            "involvement without sufficient data"
+          ],
+          "case_insensitive": true
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-67-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪7", ["If the summary shows that the party is the receiver, the entity that corresponds to the party is referenced in the receiving_entity_refs.", 1]],
+                     ["Secondly •19 ◦3 6. ▪8 1.", 50]],
+      "remark": "The summary shows that the coordinator received the notification from the publisher, so the roles are swapped compared to the default.",
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-67-isduba-2026-001VULN-00010001')].acting_entity_refs[*]",
+          "expected_result": [
+            "EID-Publisher"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-67-isduba-2026-001VULN-00010001')].receiving_entity_refs[*]",
+          "expected_result": [
+            "EID-testcase-67-isduba-2026-001VULN-00010001"
+          ]
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-69-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪8 2.", ["If the context suggests that the involvements item matches one of the categories that do not need a recipient, the respective category SHALL be used.", 1]]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[*].action_id",
+          "expected_result": [
+            "ACN-testcase-69-isduba-2026-001VULN-00010001"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-69-isduba-2026-001VULN-00010001')].category",
+          "expected_result": [
+            "discovery"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-69-isduba-2026-001VULN-00010001')].status",
+          "expected_result": [
+            "completed"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-69-isduba-2026-001VULN-00010001')].acting_entity_refs",
+          "expected_result": [
+            [
+              "EID-testcase-69-isduba-2026-001VULN-00010001"
+            ]
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-69-isduba-2026-001VULN-00010001')].receiving_entity_refs",
+          "expected_result": []
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-69-isduba-2026-001VULN-00010001')].dl_vuln_ids",
+          "expected_result": [
+            [
+              "VULN-0001"
+            ]
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.entities[?(@.entity_id=='EID-testcase-69-isduba-2026-001VULN-00010001')].category",
+          "expected_result": [
+            "discoverer"
+          ]
+        },
+        {
+          "type": "no_warningmsg",
+          "substring_matches": [
+            "involvement without sufficient data"
+          ],
+          "case_insensitive": true
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
+    },
+    {
+      "input": "testcase-68-isduba-2026-001.json",
+      "is_testing": [["Secondly •19 ◦3 6. ▪8 1.", ["The CSAF 2.0 to CSAF 2.1 Converter SHALL NOT make up an entity not given in the summary.", 1]],
+                     ["Secondly •19 ◦3 6. ▪8 3.", ["If the steps mentioned above are unsuccessful or inconclusive, the CSAF 2.0 to CSAF 2.1 Converter SHALL stop the subprocess and discard the action unless the user instructed the tool to add the action with partial data. In the first case, the CSAF 2.0 to CSAF 2.1 Converter SHALL issue a warning that an involvement without sufficient data was detected, could not be converted automatically and therefore was removed.", 1]]],
+      "asserts": [
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-68-isduba-2026-001VULN-00010001')].action_id",
+          "expected_result": [
+            "ACN-testcase-68-isduba-2026-001VULN-00010001"
+          ]
+        },
+        {
+          "type": "jsonpath",
+          "query": "$.document.involvement.actions[?(@.action_id=='ACN-testcase-68-isduba-2026-001VULN-00010002')]",
+          "expected_result": []
+        },
+        {
+          "type": "warningmsg",
+          "substring_matches": [
+            "involvement without sufficient data",
+            "could not be converted automatically",
+            "removed"
+          ],
+          "case_insensitive": true
+        },
+        {
+          "type": "success",
+          "value": true
+        }
+      ]
     }
   ]
 }
